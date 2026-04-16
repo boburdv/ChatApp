@@ -40,8 +40,8 @@ export default {
       appId: process.env.EXPO_PUBLIC_APP_ID,
       measurementId: process.env.EXPO_PUBLIC_MEASUREMENT_ID,
       eas: {
-        projectId: '68f06237-fe7d-4fe6-b046-f04bfc0cf036',
-      },
+  projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID,
+}
     },
   },
 };
