@@ -129,16 +129,11 @@ const Chats = () => {
     }, [])
   );
 
-  const getChatName = useCallback(
-    (chat) => getChatDisplayName(chat.data(), auth?.currentUser),
-    []
-  );
+  const getChatName = useCallback((chat) => getChatDisplayName(chat.data(), auth?.currentUser), []);
 
   const selectItems = useCallback((chat) => {
     setSelectedItems((prev) =>
-      prev.includes(chat.id)
-        ? prev.filter((id) => id !== chat.id)
-        : [...prev, chat.id]
+      prev.includes(chat.id) ? prev.filter((id) => id !== chat.id) : [...prev, chat.id]
     );
   }, []);
 
@@ -181,7 +176,7 @@ const Chats = () => {
           onPress: async () => {
             try {
               const deletePromises = selectedItems.map(async (chatId) => {
-        const chat = chats.find((chatDocument) => chatDocument.id === chatId);
+                const chat = chats.find((chatDocument) => chatDocument.id === chatId);
 
                 if (!chat) {
                   return;
@@ -215,10 +210,10 @@ const Chats = () => {
       headerRight:
         selectedItems.length > 0
           ? () => (
-            <TouchableOpacity style={styles.trashBin} onPress={handleDeleteChat}>
-              <Ionicons name="trash" size={24} color={colors.teal} />
-            </TouchableOpacity>
-          )
+              <TouchableOpacity style={styles.trashBin} onPress={handleDeleteChat}>
+                <Ionicons name="trash" size={24} color={colors.teal} />
+              </TouchableOpacity>
+            )
           : undefined,
       headerLeft:
         selectedItems.length > 0
@@ -308,7 +303,7 @@ const Chats = () => {
 
 const styles = StyleSheet.create({
   container: {
-    backgroundColor: '#f3f7fc', 
+    backgroundColor: '#f3f7fc',
     flex: 1,
   },
   disclaimerEmphasis: {

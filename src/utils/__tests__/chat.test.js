@@ -170,11 +170,7 @@ describe('chat utils', () => {
       { email: 'grace@example.com', deletedFromChat: false },
     ];
 
-    const unreadCounts = incrementUnreadCounts(
-      users,
-      buildUnreadCounts(users),
-      'ada@example.com'
-    );
+    const unreadCounts = incrementUnreadCounts(users, buildUnreadCounts(users), 'ada@example.com');
 
     expect(getUnreadCountForUser({ unreadCounts }, 'ada@example.com')).toBe(0);
     expect(getUnreadCountForUser({ unreadCounts }, 'grace@example.com')).toBe(1);

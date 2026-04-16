@@ -99,7 +99,8 @@ export const getMessagePreview = (message, currentUserEmail) => {
     return `${userName}: sent a video`;
   }
 
-  const messageText = message.text?.length > 20 ? `${message.text.substring(0, 20)}...` : message.text;
+  const messageText =
+    message.text?.length > 20 ? `${message.text.substring(0, 20)}...` : message.text;
 
   return `${userName}: ${messageText || ''}`;
 };
@@ -159,9 +160,7 @@ export const mergeMessages = (serverMessages = [], pendingMessages = []) => {
 };
 
 export const markUserAsDeleted = (users = [], userEmail) =>
-  users.map((user) =>
-    user.email === userEmail ? { ...user, deletedFromChat: true } : user
-  );
+  users.map((user) => (user.email === userEmail ? { ...user, deletedFromChat: true } : user));
 
 export const reviveUsersForIncomingMessage = (users = []) =>
   users.map((user) => ({ ...user, deletedFromChat: false }));
@@ -169,7 +168,9 @@ export const reviveUsersForIncomingMessage = (users = []) =>
 export const areAllUsersDeleted = (users = []) => users.every((user) => user.deletedFromChat);
 
 export const dedupeUsersByEmail = (users = []) =>
-  Array.from(new Map(users.filter((user) => user?.email).map((user) => [user.email, user])).values());
+  Array.from(
+    new Map(users.filter((user) => user?.email).map((user) => [user.email, user])).values()
+  );
 
 export const buildUnreadCounts = (users = []) =>
   dedupeUsersByEmail(users).map((user) => ({

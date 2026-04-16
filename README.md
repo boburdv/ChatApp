@@ -1,4 +1,5 @@
 ## ⚡ Imkoniyatlar
+
 - Login va ro‘yxatdan o‘tish
 - Xabar yuborish
 - Rasm va video yuborish
@@ -9,6 +10,7 @@
 ---
 
 ## 🧱 Tuzilishi
+
 - `screens/` — sahifalar
 - `components/` — UI komponentlar
 - `services/` — Firebase bilan ishlash
@@ -18,7 +20,7 @@
 
 ## 💾 O‘rnatish
 
-```bash
+````bash
 npm install
 npm start
 
@@ -37,3 +39,4 @@ EXPO_PUBLIC_APP_ID=
 ```bash - (locallhost linkini bosasiz)
 npm start
 npx expo start
+````

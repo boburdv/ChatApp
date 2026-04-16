@@ -106,9 +106,17 @@ export const clearDeliveredPendingMessages = async (chatId, deliveredMessageIds 
 
 export const subscribeToChatMessages = (chatId, onMessages, onError) =>
   onSnapshot(
-    query(getMessagesCollection(chatId), orderBy('createdAt', 'desc'), limit(CHAT_MESSAGE_PAGE_SIZE)),
+    query(
+      getMessagesCollection(chatId),
+      orderBy('createdAt', 'desc'),
+      limit(CHAT_MESSAGE_PAGE_SIZE)
+    ),
     (snapshot) => {
-      onMessages(snapshot.docs.map((messageDoc) => normalizeMessage({ _id: messageDoc.id, ...messageDoc.data() })));
+      onMessages(
+        snapshot.docs.map((messageDoc) =>
+          normalizeMessage({ _id: messageDoc.id, ...messageDoc.data() })
+        )
+      );
     },
     onError
   );
@@ -185,7 +193,11 @@ export const markChatAsRead = async ({ chatId, userEmail }) => {
     }
 
     const chatData = chatSnapshot.data();
-    const unreadCounts = upsertUnreadCount(chatData?.unreadCounts ?? buildUnreadCounts(chatData?.users), userEmail, 0);
+    const unreadCounts = upsertUnreadCount(
+      chatData?.unreadCounts ?? buildUnreadCounts(chatData?.users),
+      userEmail,
+      0
+    );
 
     transaction.set(
       chatRef,
@@ -202,7 +214,9 @@ export const ensureChatSchema = async ({ chatId, chatData }) => {
   const users = chatData?.users ?? [];
   const hasLegacyMessages = Array.isArray(chatData?.messages);
   const needsMetadataPatch =
-    chatData?.schemaVersion !== 2 || !chatData?.userEmails || !Array.isArray(chatData?.unreadCounts);
+    chatData?.schemaVersion !== 2 ||
+    !chatData?.userEmails ||
+    !Array.isArray(chatData?.unreadCounts);
 
   if (!hasLegacyMessages && !needsMetadataPatch) {
     return;
@@ -219,7 +233,9 @@ export const ensureChatSchema = async ({ chatId, chatData }) => {
   const metadataPatch = {
     lastMessage: getLastMessageFromChat(chatData),
     schemaVersion: 2,
-    unreadCounts: Array.isArray(chatData?.unreadCounts) ? chatData.unreadCounts : buildUnreadCounts(users),
+    unreadCounts: Array.isArray(chatData?.unreadCounts)
+      ? chatData.unreadCounts
+      : buildUnreadCounts(users),
     userEmails: chatData?.userEmails?.length ? chatData.userEmails : buildUserEmailList(users),
   };
 
@@ -244,13 +260,11 @@ export const backfillCurrentUserChatMetadata = async (userEmail) => {
     const users = chatData?.users ?? [];
 
     return (
-      users.some((user) => user.email === userEmail)
-      && (
-        chatData?.schemaVersion !== 2
-        || !Array.isArray(chatData?.userEmails)
-        || !Array.isArray(chatData?.unreadCounts)
-        || Array.isArray(chatData?.messages)
-      )
+      users.some((user) => user.email === userEmail) &&
+      (chatData?.schemaVersion !== 2 ||
+        !Array.isArray(chatData?.userEmails) ||
+        !Array.isArray(chatData?.unreadCounts) ||
+        Array.isArray(chatData?.messages))
     );
   });
 

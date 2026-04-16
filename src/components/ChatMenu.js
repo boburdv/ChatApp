@@ -60,12 +60,7 @@ const ChatMenu = ({ chatName, chatId }) => {
           accessibilityLabel="More chat actions"
           style={styles.menuButton} // ❌ accessibilityRole olib tashlandi
         >
-          <Ionicons
-            name="ellipsis-vertical"
-            size={24}
-            color="#373737"
-            style={styles.menuIcon}
-          />
+          <Ionicons name="ellipsis-vertical" size={24} color="#373737" style={styles.menuIcon} />
         </View>
       </MenuTrigger>
 
@@ -84,19 +79,10 @@ const ChatMenu = ({ chatName, chatId }) => {
         </MenuOption>
 
         <MenuOption onSelect={handleDeleteChat} style={styles.optionRow}>
-          <Ionicons
-            name="trash-outline"
-            size={20}
-            color="#FF3B30"
-            style={styles.optionIcon}
-          />
+          <Ionicons name="trash-outline" size={20} color="#FF3B30" style={styles.optionIcon} />
           <View style={styles.optionTextContainer}>
-            <Text style={[styles.optionText, { color: '#FF3B30' }]}>
-              Delete Chat
-            </Text>
-            <Text style={styles.optionSubtitle}>
-              Delete from you
-            </Text>
+            <Text style={[styles.optionText, { color: '#FF3B30' }]}>Delete Chat</Text>
+            <Text style={styles.optionSubtitle}>Delete from you</Text>
           </View>
         </MenuOption>
       </MenuOptions>

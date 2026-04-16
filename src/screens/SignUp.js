@@ -86,9 +86,7 @@ export default function SignUp({ navigation }) {
           <Text style={styles.buttonLabel}>Sign Up</Text>
         </TouchableOpacity>
         <View style={styles.footerRow}>
-          <Text style={styles.footerText}>
-            Already have an account?{' '}
-          </Text>
+          <Text style={styles.footerText}>Already have an account? </Text>
           <TouchableOpacity onPress={() => navigation.navigate('Login')}>
             <Text style={styles.footerLink}>Log In</Text>
           </TouchableOpacity>

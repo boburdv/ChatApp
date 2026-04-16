@@ -89,10 +89,7 @@ const Users = () => {
           (email) => email === selectedUser.email
         ).length;
 
-        if (
-          isCurrentUserInTheChat &&
-          existingChat.userEmails.includes(selectedUser.email)
-        ) {
+        if (isCurrentUserInTheChat && existingChat.userEmails.includes(selectedUser.email)) {
           navigationChatID = existingChat.chatId;
         }
 

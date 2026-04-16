@@ -18,11 +18,7 @@ import {
 
 import { auth } from '../config/firebase';
 import { colors } from '../config/constants';
-import {
-  mergeMessages,
-  MESSAGE_STATUS,
-  normalizeMessage,
-} from '../utils/chat';
+import { mergeMessages, MESSAGE_STATUS, normalizeMessage } from '../utils/chat';
 import {
   getChatMetadata,
   sendChatMessage,
@@ -137,10 +133,15 @@ function Chat({ route }) {
       const optimisticMessage = buildOutgoingMessage(message);
 
       setPendingMessages((previousMessages) =>
-        mergeMessages([], [
-          optimisticMessage,
-          ...previousMessages.filter((previousMessage) => previousMessage._id !== optimisticMessage._id),
-        ])
+        mergeMessages(
+          [],
+          [
+            optimisticMessage,
+            ...previousMessages.filter(
+              (previousMessage) => previousMessage._id !== optimisticMessage._id
+            ),
+          ]
+        )
       );
       await upsertPendingMessage(route.params.id, optimisticMessage);
 
@@ -173,7 +174,10 @@ function Chat({ route }) {
         await upsertPendingMessage(route.params.id, failedMessage);
 
         if (showFailureAlert) {
-          Alert.alert('Message not sent', 'The message is still in the chat. Retry it when you are back online.');
+          Alert.alert(
+            'Message not sent',
+            'The message is still in the chat. Retry it when you are back online.'
+          );
         }
       }
     },
@@ -325,7 +329,7 @@ function Chat({ route }) {
         onSend={(messagesToSend) => sendMessage(messagesToSend[0])}
         imageStyle={{ height: 212, width: 212 }}
         messagesContainerStyle={{ backgroundColor: '#f3f7fc' }}
-        textInputStyle={{ backgroundColor: '#fff'}}
+        textInputStyle={{ backgroundColor: '#fff' }}
         user={{
           _id: auth?.currentUser?.email,
           name: auth?.currentUser?.displayName,
@@ -346,7 +350,8 @@ function Chat({ route }) {
           if (failedMessagesCount > 0) {
             return (
               <Text style={styles.statusBanner}>
-                {failedMessagesCount} message{failedMessagesCount > 1 ? 's' : ''} failed. Long-press to retry or remove.
+                {failedMessagesCount} message{failedMessagesCount > 1 ? 's' : ''} failed. Long-press
+                to retry or remove.
               </Text>
             );
           }
@@ -420,7 +425,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 8,
     paddingHorizontal: 8,
     paddingVertical: 4,
-    marginBottom: 10
+    marginBottom: 10,
   },
   loadingContainer: {
     alignItems: 'center',

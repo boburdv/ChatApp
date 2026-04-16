@@ -25,16 +25,13 @@ export const UnreadMessagesProvider = ({ children }) => {
       await backfillCurrentUserChatMetadata(user.email);
 
       const chatsRef = collection(database, 'chats');
-      const chatsQuery = query(
-        chatsRef,
-        where('userEmails', 'array-contains', user.email)
-      );
+      const chatsQuery = query(chatsRef, where('userEmails', 'array-contains', user.email));
 
       unsubscribe = onSnapshot(chatsQuery, (snapshot) => {
         const nextUnreadCount = snapshot.docs.reduce(
           (total, chat) =>
-            total
-            + (isChatVisibleForUser(chat.data(), user.email)
+            total +
+            (isChatVisibleForUser(chat.data(), user.email)
               ? getUnreadCountForUser(chat.data(), user.email)
               : 0),
           0

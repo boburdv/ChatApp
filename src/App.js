@@ -37,22 +37,22 @@ const TabNavigator = () => {
 
   return (
     <Tab.Navigator
-  screenOptions={({ route }) => ({
-    tabBarIcon: ({ focused, color, size }) => {
-      let iconName = route.name === 'Chats' ? 'chatbubbles' : 'settings';
-      iconName += focused ? '' : '-outline';
-      return <Ionicons name={iconName} size={size} color={color} />;
-    },
-    tabBarActiveTintColor: colors.primary,
-    tabBarInactiveTintColor: 'gray',
-    headerShown: true,
+      screenOptions={({ route }) => ({
+        tabBarIcon: ({ focused, color, size }) => {
+          let iconName = route.name === 'Chats' ? 'chatbubbles' : 'settings';
+          iconName += focused ? '' : '-outline';
+          return <Ionicons name={iconName} size={size} color={color} />;
+        },
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: 'gray',
+        headerShown: true,
 
-    tabBarStyle: {
-      paddingBottom: 8,
-      height: 60,
-    },
-  })}
->
+        tabBarStyle: {
+          paddingBottom: 8,
+          height: 60,
+        },
+      })}
+    >
       <Tab.Screen
         name="Chats"
         options={{ tabBarBadge: unreadCount > 0 ? unreadCount : null }}
@@ -71,9 +71,7 @@ const MainStack = () => (
       name="Chat"
       component={Chat}
       options={({ route }) => ({
-        headerTitle: () => (
-          <ChatHeader chatName={route.params.chatName} chatId={route.params.id} />
-        ),
+        headerTitle: () => <ChatHeader chatName={route.params.chatName} chatId={route.params.id} />,
         headerRight: () => (
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
             <ChatMenu chatName={route.params.chatName} chatId={route.params.id} />
@@ -110,11 +108,7 @@ const RootNavigator = () => {
     );
   }
 
-  return (
-    <NavigationContainer>
-      {user ? <MainStack /> : <AuthStack />}
-    </NavigationContainer>
-  );
+  return <NavigationContainer>{user ? <MainStack /> : <AuthStack />}</NavigationContainer>;
 };
 
 const App = () => {

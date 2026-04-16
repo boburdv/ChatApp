@@ -168,7 +168,10 @@ const Group = () => {
               onSubmitEditing={handleCreateGroup}
             />
             <TouchableOpacity
-              style={[styles.createButton, isCreatingGroup ? styles.createButtonDisabled : undefined]}
+              style={[
+                styles.createButton,
+                isCreatingGroup ? styles.createButtonDisabled : undefined,
+              ]}
               onPress={handleCreateGroup}
               disabled={isCreatingGroup}
             >

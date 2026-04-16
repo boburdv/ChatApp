@@ -6,17 +6,17 @@ import { layout, spacing } from '../config/constants';
 
 const sections = [
   {
-  title: 'React Native',
-  body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-},
-{
-  title: 'Expo Go',
-  body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-},
-{
-  title: 'Firebase',
-  body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
-},
+    title: 'React Native',
+    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
+  },
+  {
+    title: 'Expo Go',
+    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
+  },
+  {
+    title: 'Firebase',
+    body: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor.',
+  },
 ];
 
 const About = () => (
