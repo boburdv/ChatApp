@@ -3,8 +3,8 @@ import process from 'process';
 
 export default {
   expo: {
-    name: 'react-native-chat',
-    slug: 'react-native-chat',
+    name: 'Chat-app',
+    slug: 'Chat-app',
     version: '1.0.0',
     orientation: 'portrait',
     icon: 'src/assets/icon.png',
@@ -32,16 +32,17 @@ export default {
     newArchEnabled: true,
     plugins: ['expo-font', 'expo-video'],
     extra: {
-      apiKey: process.env.EXPO_PUBLIC_API_KEY,
-      authDomain: process.env.EXPO_PUBLIC_AUTH_DOMAIN,
-      projectId: process.env.EXPO_PUBLIC_PROJECT_ID,
-      storageBucket: process.env.EXPO_PUBLIC_STORAGE_BUCKET,
-      messagingSenderId: process.env.EXPO_PUBLIC_MESSAGING_SENDER_ID,
-      appId: process.env.EXPO_PUBLIC_APP_ID,
-      measurementId: process.env.EXPO_PUBLIC_MEASUREMENT_ID,
-      eas: {
-  projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID,
-}
-    },
+  apiKey: process.env.EXPO_PUBLIC_API_KEY,
+  authDomain: process.env.EXPO_PUBLIC_AUTH_DOMAIN,
+  projectId: process.env.EXPO_PUBLIC_PROJECT_ID,
+  storageBucket: process.env.EXPO_PUBLIC_STORAGE_BUCKET,
+  messagingSenderId: process.env.EXPO_PUBLIC_MESSAGING_SENDER_ID,
+  appId: process.env.EXPO_PUBLIC_APP_ID,
+  measurementId: process.env.EXPO_PUBLIC_MEASUREMENT_ID,
+
+  eas: {
+    projectId: process.env.EXPO_PUBLIC_EAS_PROJECT_ID,
+  },
+},
   },
 };
